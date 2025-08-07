@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Instagram Comment Replies</title>
+    <link rel="stylesheet" href="/css/style.css"/>
+</head>
+<body>
+<div class="container">
+    <h1>Pending Instagram Comments</h1>
+    <form th:action="@{/reply}" method="post">
+        <table>
+            <thead>
+            <tr>
+                <th>Username</th>
+                <th>Comment</th>
+                <th>Your Reply</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="comment : ${comments}">
+                <td><span class="username" th:text="'@' + ${comment.username}"></span></td>
+                <td th:text="${comment.text}"></td>
+                <td>
+                    <input type="text" th:name="${comment.id}" placeholder="Type your reply..."/>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <div style="text-align:center;">
+            <button type="submit">Send Replies</button>
+        </div>
+    </form>
+</div>
+</body>
+</html>

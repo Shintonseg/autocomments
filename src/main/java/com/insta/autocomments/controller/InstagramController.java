@@ -1,9 +1,11 @@
 package com.insta.autocomments.controller;
 
+import com.insta.autocomments.model.Comment;
 import com.insta.autocomments.service.InstagramService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.Map;
 
 @RestController
@@ -14,6 +16,12 @@ public class InstagramController {
 
     public InstagramController(InstagramService instagramService) {
         this.instagramService = instagramService;
+    }
+
+    @GetMapping("/comments/{mediaId}")
+    public ResponseEntity<List<Comment>> getComments(@PathVariable String mediaId) {
+        List<Comment> commentList = instagramService.getMediaComments(mediaId);
+        return ResponseEntity.ok(commentList);
     }
 
     @PostMapping("/reply/{commentId}")
